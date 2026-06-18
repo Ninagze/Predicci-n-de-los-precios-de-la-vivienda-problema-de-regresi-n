@@ -1,24 +1,39 @@
-﻿# 🏡 Tasador Inmobiliario Inteligente (PropTech ML Project)
+﻿# 🏠 PropTech Analytics: Sistema Inteligente de Tasación Inmobiliaria
 
-## 🎯 Objetivo del Proyecto
-Este proyecto final nace con el objetivo de resolver una problemática real en el sector...
-Hemos desarrollado una herramienta interactiva dirigida a *agencias inmobiliarias y...*
+Este repositorio contiene el proyecto final de bootcamp enfocado en el desarrollo de un producto de datos de extremo a extremo (*End-to-End*) para el sector inmobiliario (*PropTech*).
 
-## 📊 Dataset Principal
-El modelo se ha entrenado utilizando un dataset histórico de viviendas (Housing.csv):
-* *Estructurales:* Superficie (área), número de habitaciones, baños, plantas...
-* *Comodidades:* Aire acondicionado, calefacción, sótano, habitación de invitados...
-* *Estado y Ubicación:* Estado de amueblado (furnishingstatus) y si se encuentra...
+---
 
-(Nota de evaluación: Como contingencia ante la guía del proyecto, se ha reservado un Dataset Plan B...)
+## 🎯 Objetivo de Negocio
+El objetivo principal es eliminar la subjetividad y optimizar el tiempo en el proceso de tasación de viviendas. Hemos construido una herramienta interactiva dirigida a **agencias inmobiliarias y compradores particulares** que permite estimar de forma realista y automatizada el precio de mercado de un inmueble antes de su publicación o compra, basándose en sus dimensiones físicas y comodidades.
 
-## 🛠️ Estructura del Repositorio
-* data/raw/: Datos originales en bruto.
-* data/processed/: Datos limpios y listos tras el Feature Engineering.
-* notebooks/: Flujo de trabajo ordenado paso a paso (EDA, Preprocesamiento y Modelado).
-* models/: El mejor modelo predictivo exportado.
-* app/: Aplicación interactiva construida en *Streamlit*.
+---
 
-## 🚀 Cómo ejecutar la aplicación
-1. Instala las dependencias: pip install -r requirements.txt
-2. Ejecuta la app: streamlit run app/main.py
+## 🛠️ Enfoque Técnico y Metodología
+
+### 1. Análisis Exploratorio (EDA) & Preprocesamiento
+* **Tratamiento de Outliers:** Implementación del método del Rango Intercuartílico (IQR) en las variables continuas (`area` y `price`) para eliminar valores atípicos y estabilizar el comportamiento de los modelos de regresión.
+* **Feature Engineering:** Mapeo de variables cualitativas binarias (`mainroad`, `airconditioning`, `basement`, etc.) a formato numérico (0/1) y transformación de variables categóricas multiclase (`furnishingstatus`) mediante **One-Hot Encoding** (`drop_first=True`) para prevenir la multicolinealidad.
+
+### 2. Modelado Predictivo
+Al tratarse de un problema de **Regresión**, se evaluaron y compararon diferentes enfoques algorítmicos en base a su R² y Error Absoluto Medio (MAE):
+* Regresión Lineal (*Baseline*)
+* Random Forest Regressor
+* Gradient Boosting Regressor *(Algoritmo seleccionado por su rendimiento superior).*
+
+---
+
+## 📁 Estructura del Repositorio
+```text
+Housing-Prices-Prediction/
+├── main.py                # Aplicación interactiva de Streamlit
+├── requirements.txt       # Librerías y dependencias del proyecto
+├── data/
+│   ├── raw/               # Dataset original (Housing.csv)
+│   └── processed/         # Datasets limpios tras el preprocesamiento
+├── notebooks/
+│   ├── 01_eda.ipynb       # Análisis Exploratorio de Datos
+│   ├── 02_preprocesamiento.ipynb
+│   └── 03_modelado.ipynb  # Entrenamiento y evaluación de algoritmos
+└── models/
+    └── best_house_predictor.pkl  # Modelo entrenado final exportado
